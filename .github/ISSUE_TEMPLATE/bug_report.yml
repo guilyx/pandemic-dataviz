@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in the explorer is wrong or broken.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. A shareable link to the run helps most, since the URL holds the settings and the seed.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the run
+      description: Copy the page URL after reproducing the problem.
+      placeholder: https://guilyx.github.io/pandemic-dataviz/#...
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Pick the "Walls" scenario
+        2. Set R0 to 4
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 133 on macOS, Safari on iPhone 15
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, console errors, ideas about the cause.

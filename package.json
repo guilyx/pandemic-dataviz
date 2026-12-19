@@ -4,18 +4,48 @@
   "version": "2.0.0",
   "type": "module",
   "description": "An interactive epidemic explorer: an agent simulation next to the SEIRD model it approximates.",
-  "author": "Erwin Lejeune",
+  "keywords": [
+    "epidemic",
+    "seird",
+    "agent-based-model",
+    "simulation",
+    "data-visualization",
+    "r0",
+    "vite",
+    "typescript"
+  ],
+  "homepage": "https://guilyx.github.io/pandemic-dataviz/",
+  "bugs": {
+    "url": "https://github.com/guilyx/pandemic-dataviz/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guilyx/pandemic-dataviz.git"
+  },
   "license": "MIT",
+  "author": "Erwin Lejeune <erwin.lejeune15@gmail.com> (https://github.com/guilyx)",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:preview": "vite build --mode preview",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
     "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
     "vite": "^7.1.12",
     "vite-plugin-singlefile": "^2.3.0",
     "vitest": "^3.2.4"

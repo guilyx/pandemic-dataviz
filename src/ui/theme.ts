@@ -59,7 +59,11 @@ export const FONT_SANS = 'Inter, ui-sans-serif, system-ui, sans-serif';
 export const FONT_MONO = '"JetBrains Mono", ui-monospace, monospace';
 
 /** Size a canvas to its CSS box at device pixel ratio; returns a context in CSS pixels. */
-export function fit(canvas: HTMLCanvasElement, cssW: number, cssH: number): CanvasRenderingContext2D {
+export function fit(
+  canvas: HTMLCanvasElement,
+  cssW: number,
+  cssH: number,
+): CanvasRenderingContext2D {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = Math.max(1, Math.round(cssW * dpr));
   const h = Math.max(1, Math.round(cssH * dpr));

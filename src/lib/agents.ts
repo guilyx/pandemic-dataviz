@@ -153,7 +153,12 @@ export class AgentSim {
         this.timer[i] -= dt;
         this.age[i] += dt;
         if (this.isolates[i] && this.move[i] < Move.ToWard && this.age[i] >= p.quarantineDelay) {
-          this.goTo(i, Move.ToWard, WORLD.ward.x + 0.02 + rng() * (WORLD.ward.w - 0.04), 0.02 + rng() * 0.96);
+          this.goTo(
+            i,
+            Move.ToWard,
+            WORLD.ward.x + 0.02 + rng() * (WORLD.ward.w - 0.04),
+            0.02 + rng() * 0.96,
+          );
         }
         if (this.timer[i] <= 0) {
           this.finished.push({ day: this.day + dt, count: this.secondary[i] });
@@ -164,7 +169,12 @@ export class AgentSim {
             this.state[i] = St.R;
             this.timer[i] = p.immunityDays > 0 ? exponential(rng, p.immunityDays) : Infinity;
             if (this.move[i] === Move.ToWard || this.move[i] === Move.InWard) {
-              this.goTo(i, Move.Home, WORLD.radius + rng() * (WORLD.width - 2 * WORLD.radius), 0.02 + rng() * 0.96);
+              this.goTo(
+                i,
+                Move.Home,
+                WORLD.radius + rng() * (WORLD.width - 2 * WORLD.radius),
+                0.02 + rng() * 0.96,
+              );
             }
           }
         }
@@ -188,7 +198,8 @@ export class AgentSim {
       if (this.tick % WORLD.ticksPerDay !== 0) this.record();
       // Nothing else can change: pad to the horizon so charts line up.
       const last = this.series[this.series.length - 1];
-      for (let d = Math.floor(last.day) + 1; d <= p.days; d++) this.series.push({ ...last, day: d });
+      for (let d = Math.floor(last.day) + 1; d <= p.days; d++)
+        this.series.push({ ...last, day: d });
     }
   }
 
@@ -334,11 +345,20 @@ export class AgentSim {
     const c = { day: Math.round(this.day * 1000) / 1000, S: 0, E: 0, I: 0, R: 0, D: 0 };
     for (let i = 0; i < this.n; i++) {
       switch (this.state[i]) {
-        case St.S: c.S++; break;
-        case St.E: c.E++; break;
-        case St.I: c.I++; break;
-        case St.R: c.R++; break;
-        default: c.D++;
+        case St.S:
+          c.S++;
+          break;
+        case St.E:
+          c.E++;
+          break;
+        case St.I:
+          c.I++;
+          break;
+        case St.R:
+          c.R++;
+          break;
+        default:
+          c.D++;
       }
     }
     return c;

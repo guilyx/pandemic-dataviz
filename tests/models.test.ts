@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { AgentSim } from '../src/lib/agents';
-import { DEFAULTS, effectiveR0, finalSize, herdImmunityThreshold, Params, transmissionFactor } from '../src/lib/params';
+import {
+  DEFAULTS,
+  effectiveR0,
+  finalSize,
+  herdImmunityThreshold,
+  Params,
+  transmissionFactor,
+} from '../src/lib/params';
 import { mulberry32, seedFrom } from '../src/lib/rng';
 import { initialState, rk4Step, simulateSeird } from '../src/lib/seird';
 
@@ -8,7 +15,8 @@ const P = (over: Partial<Params> = {}): Params => ({ ...DEFAULTS, ...over });
 
 describe('herd immunity threshold', () => {
   it('is 1 − 1/R0', () => {
-    for (const r0 of [1.5, 2, 3, 5.7, 12]) expect(herdImmunityThreshold(r0)).toBeCloseTo(1 - 1 / r0, 12);
+    for (const r0 of [1.5, 2, 3, 5.7, 12])
+      expect(herdImmunityThreshold(r0)).toBeCloseTo(1 - 1 / r0, 12);
   });
   it('is 0 when R0 ≤ 1', () => {
     expect(herdImmunityThreshold(1)).toBe(0);
@@ -51,7 +59,14 @@ describe('SEIRD ODE (RK4)', () => {
   });
 
   it('uses the effective R0 when interventions are on', () => {
-    const p = P({ population: 1_000_000, initialInfected: 1, distancing: 0.3, maskUse: 0.6, days: 2000, ifr: 0 });
+    const p = P({
+      population: 1_000_000,
+      initialInfected: 1,
+      distancing: 0.3,
+      maskUse: 0.6,
+      days: 2000,
+      ifr: 0,
+    });
     const s = simulateSeird(p);
     const end = s[s.length - 1];
     expect((p.population - end.S) / p.population).toBeCloseTo(finalSize(effectiveR0(p)), 2);
@@ -97,7 +112,14 @@ describe('seeded RNG', () => {
 });
 
 describe('agent simulation', () => {
-  const small = P({ population: 300, days: 80, market: true, quarantine: 0.3, maskUse: 0.3, distancing: 0.2 });
+  const small = P({
+    population: 300,
+    days: 80,
+    market: true,
+    quarantine: 0.3,
+    maskUse: 0.3,
+    distancing: 0.2,
+  });
 
   it('is deterministic for a given seed', () => {
     const a = new AgentSim(small, 1234).run();

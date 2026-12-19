@@ -14,16 +14,38 @@ const pctFmt = (v: number) => `${Math.round(v * 100)}%`;
 const days = (v: number) => `${v} d`;
 
 export const DISEASE: SliderSpec[] = [
-  { key: 'r0', label: 'R0', min: 0.5, max: 8, step: 0.1, format: (v) => v.toFixed(1), hint: 'People one case infects when nobody is immune.' },
+  {
+    key: 'r0',
+    label: 'R0',
+    min: 0.5,
+    max: 8,
+    step: 0.1,
+    format: (v) => v.toFixed(1),
+    hint: 'People one case infects when nobody is immune.',
+  },
   { key: 'incubationDays', label: 'Incubation', min: 0.5, max: 14, step: 0.5, format: days },
   { key: 'infectiousDays', label: 'Infectious for', min: 1, max: 21, step: 0.5, format: days },
-  { key: 'ifr', label: 'Fatality rate', min: 0, max: 0.3, step: 0.005, format: (v) => `${(v * 100).toFixed(1)}%` },
+  {
+    key: 'ifr',
+    label: 'Fatality rate',
+    min: 0,
+    max: 0.3,
+    step: 0.005,
+    format: (v) => `${(v * 100).toFixed(1)}%`,
+  },
 ];
 
 export const RESPONSE: SliderSpec[] = [
   { key: 'distancing', label: 'Stay put', min: 0, max: 0.9, step: 0.05, format: pctFmt },
   { key: 'maskUse', label: 'Wear masks', min: 0, max: 1, step: 0.05, format: pctFmt },
-  { key: 'maskEfficacy', label: 'Mask cuts spread by', min: 0.1, max: 0.9, step: 0.05, format: pctFmt },
+  {
+    key: 'maskEfficacy',
+    label: 'Mask cuts spread by',
+    min: 0.1,
+    max: 0.9,
+    step: 0.05,
+    format: pctFmt,
+  },
   { key: 'quarantine', label: 'Cases isolated', min: 0, max: 1, step: 0.05, format: pctFmt },
   { key: 'quarantineDelay', label: 'Isolated after', min: 0, max: 5, step: 0.5, format: days },
   { key: 'vaccination', label: 'Vaccinated', min: 0, max: 0.95, step: 0.05, format: pctFmt },
@@ -43,7 +65,11 @@ export const RUN: SliderSpec[] = [
   { key: 'days', label: 'Days', min: 30, max: 365, step: 5, format: String },
 ];
 
-export function slider(spec: SliderSpec, value: number, onInput: (v: number) => void): HTMLElement & { set(v: number): void } {
+export function slider(
+  spec: SliderSpec,
+  value: number,
+  onInput: (v: number) => void,
+): HTMLElement & { set(v: number): void } {
   const id = `f-${spec.key}`;
   const wrap = document.createElement('div');
   wrap.className = 'field';

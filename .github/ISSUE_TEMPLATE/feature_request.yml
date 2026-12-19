@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a scenario, a parameter, a chart or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would it help you understand or do?
+      description: The question you were trying to answer, or the thing that was hard.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could work. Sketches and references are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

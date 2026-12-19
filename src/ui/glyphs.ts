@@ -9,7 +9,14 @@ export const NAMES: Record<Compartment, string> = {
   D: 'Died',
 };
 
-export function drawGlyph(ctx: CanvasRenderingContext2D, c: Compartment, x: number, y: number, s: number, color: string) {
+export function drawGlyph(
+  ctx: CanvasRenderingContext2D,
+  c: Compartment,
+  x: number,
+  y: number,
+  s: number,
+  color: string,
+) {
   ctx.fillStyle = color;
   ctx.strokeStyle = color;
   switch (c) {

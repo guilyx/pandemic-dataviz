@@ -5,7 +5,13 @@ import { fit, FONT_MONO, Palette } from './theme';
 
 const KEY: Compartment[] = ['S', 'E', 'I', 'R', 'D'];
 
-export function drawWorld(canvas: HTMLCanvasElement, sim: AgentSim, pal: Palette, time: number, still: boolean) {
+export function drawWorld(
+  canvas: HTMLCanvasElement,
+  sim: AgentSim,
+  pal: Palette,
+  time: number,
+  still: boolean,
+) {
   const p = sim.p;
   const ww = worldWidth(p);
   const cssW = canvas.parentElement!.getBoundingClientRect().width;
@@ -78,7 +84,14 @@ export function drawWorld(canvas: HTMLCanvasElement, sim: AgentSim, pal: Palette
   ctx.globalAlpha = 1;
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+function roundRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
 }

@@ -30,8 +30,7 @@ export function derivatives(p: Params, y: State): State {
 }
 
 export function rk4Step(p: Params, y: State, h: number): State {
-  const add = (a: State, b: State, k: number): State =>
-    a.map((v, i) => v + k * b[i]) as State;
+  const add = (a: State, b: State, k: number): State => a.map((v, i) => v + k * b[i]) as State;
   const k1 = derivatives(p, y);
   const k2 = derivatives(p, add(y, k1, h / 2));
   const k3 = derivatives(p, add(y, k2, h / 2));
@@ -47,7 +46,10 @@ export function initialState(p: Params): State {
 }
 
 /** Integrate for `p.days` days; returns one sample per `sampleEvery` days. */
-export function simulateSeird(p: Params, opts: { dt?: number; sampleEvery?: number } = {}): Sample[] {
+export function simulateSeird(
+  p: Params,
+  opts: { dt?: number; sampleEvery?: number } = {},
+): Sample[] {
   const dt = opts.dt ?? 0.05;
   const sampleEvery = opts.sampleEvery ?? 0.5;
   let y = initialState(p);

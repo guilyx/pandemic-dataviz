@@ -90,7 +90,8 @@ export class StackedChart {
       STACK.forEach((c, b) => {
         ctx.beginPath();
         for (let k = 0; k < s.length; k++) ctx.lineTo(X(s[k].day), Y(tops[b][k]));
-        for (let k = s.length - 1; k >= 0; k--) ctx.lineTo(X(s[k].day), Y(b === 0 ? 0 : tops[b - 1][k]));
+        for (let k = s.length - 1; k >= 0; k--)
+          ctx.lineTo(X(s[k].day), Y(b === 0 ? 0 : tops[b - 1][k]));
         ctx.closePath();
         ctx.fillStyle = pal.c[c];
         ctx.fill();
