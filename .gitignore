@@ -1,2 +1,6 @@
-/.vscode/
-*pyc
+node_modules/
+dist/
+dist-preview/
+coverage/
+.vscode/
+*.pyc
