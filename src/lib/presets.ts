@@ -13,7 +13,12 @@ export interface Preset {
  * and cured people catching it again.
  */
 export const PRESETS: Preset[] = [
-  { id: 'free', name: 'Free spread', note: 'Nobody changes anything. The baseline every other scenario is measured against.', params: {} },
+  {
+    id: 'free',
+    name: 'Free spread',
+    note: 'Nobody changes anything. The baseline every other scenario is measured against.',
+    params: {},
+  },
   {
     id: 'walls',
     name: 'Walls',

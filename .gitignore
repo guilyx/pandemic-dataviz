@@ -2,5 +2,8 @@ node_modules/
 dist/
 dist-preview/
 coverage/
+*.tsbuildinfo
+.DS_Store
+.env*
 .vscode/
 *.pyc

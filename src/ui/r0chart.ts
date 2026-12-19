@@ -88,7 +88,11 @@ export class R0Chart {
       ctx.font = `11px ${FONT_MONO}`;
       ctx.textAlign = x > M.l + pw - 60 ? 'right' : 'left';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(label, x + (ctx.textAlign === 'right' ? -4 : 4), M.t + ph - 4 - (dashed ? 16 : 0));
+      ctx.fillText(
+        label,
+        x + (ctx.textAlign === 'right' ? -4 : 4),
+        M.t + ph - 4 - (dashed ? 16 : 0),
+      );
       for (const [, color, f] of lines) {
         ctx.beginPath();
         ctx.arc(x, Y(f(r)), 4, 0, Math.PI * 2);

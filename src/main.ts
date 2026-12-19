@@ -97,7 +97,10 @@ presetBox.addEventListener('keydown', (e) => {
   const i = chips.indexOf(document.activeElement as HTMLButtonElement);
   if (i < 0) return;
   e.preventDefault();
-  const next = chips[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : chips.length - 1)) % chips.length];
+  const next =
+    chips[
+      (i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : chips.length - 1)) % chips.length
+    ];
   next.focus();
   applyPreset(next.dataset.id!);
 });
@@ -179,7 +182,8 @@ let fullCache: { key: string; series: Sample[] } | null = null;
 /** The whole agent run for the current settings, computed once per settings + seed. */
 function fullRun(): Sample[] {
   const key = toHash(params, seed);
-  if (!fullCache || fullCache.key !== key) fullCache = { key, series: new AgentSim(params, seedFrom(seed)).run() };
+  if (!fullCache || fullCache.key !== key)
+    fullCache = { key, series: new AgentSim(params, seedFrom(seed)).run() };
   return fullCache.series;
 }
 
@@ -236,7 +240,10 @@ function chartHover(day: number | null, e: PointerEvent | null) {
       `<div class="tt-row"><span></span><span class="tt-head">day ${d}</span><span class="tt-head">agents · ode</span></div>` +
       [...STACK]
         .reverse()
-        .map((c) => `<div class="tt-row">${glyphSvg(c)}<span>${NAMES[c]}</span><b>${cell(a, c)} · ${cell(m, c)}</b></div>`)
+        .map(
+          (c) =>
+            `<div class="tt-row">${glyphSvg(c)}<span>${NAMES[c]}</span><b>${cell(a, c)} · ${cell(m, c)}</b></div>`,
+        )
         .join('');
     placeTooltip(e);
   }
@@ -276,10 +283,14 @@ function renderStats() {
   const sm = summarise(sim.series, N, sim.vaccinatedCount);
   const immune = (live.R + live.D) / N;
   $('day').textContent = String(Math.floor(sim.day));
-  const fizzled = sim.over && sm.everInfected <= Math.max(10, params.initialInfected * 3) && effectiveR0(params) > 1;
+  const fizzled =
+    sim.over &&
+    sm.everInfected <= Math.max(10, params.initialInfected * 3) &&
+    effectiveR0(params) > 1;
   $('fizzle').hidden = !fizzled;
   if (fizzled)
-    $('fizzle').textContent = `It died out by chance on day ${Math.round(sim.day)}: the first cases recovered before passing it on. With R ${effectiveR0(params).toFixed(1)} that happens now and then. Try a new seed.`;
+    $('fizzle').textContent =
+      `It died out by chance on day ${Math.round(sim.day)}: the first cases recovered before passing it on. With R ${effectiveR0(params).toFixed(1)} that happens now and then. Try a new seed.`;
   $('stats').innerHTML = [
     stat('R right now', rt.toFixed(2), obs === null ? 'model' : `seen ${obs.toFixed(2)}`),
     stat('Infectious', pct(live.I / N), `${live.I} people`),
@@ -300,7 +311,11 @@ function renderCompare() {
   const N = params.population;
   const full = fullRun();
   const a = summarise(full, N, Math.round(params.vaccination * N));
-  const b = summarise(pinned.sim, pinned.params.population, Math.round(pinned.params.vaccination * pinned.params.population));
+  const b = summarise(
+    pinned.sim,
+    pinned.params.population,
+    Math.round(pinned.params.vaccination * pinned.params.population),
+  );
   const NB = pinned.params.population;
   const rows: [string, number, number, (v: number) => string, number][] = [
     ['Peak infectious', a.peakI / N, b.peakI / NB, (v) => pct(v, 1), 100],
@@ -309,7 +324,9 @@ function renderCompare() {
     ['Deaths', a.deaths / N, b.deaths / NB, (v) => pct(v, 1), 100],
     ['R0 with response', effectiveR0(params), effectiveR0(pinned.params), (v) => v.toFixed(2), 1],
   ];
-  const diff = (Object.keys(params) as (keyof Params)[]).filter((k) => params[k] !== pinned!.params[k]);
+  const diff = (Object.keys(params) as (keyof Params)[]).filter(
+    (k) => params[k] !== pinned!.params[k],
+  );
   const sign = (d: number, scale: number) => {
     const v = d * scale;
     if (Math.abs(v) < 0.05) return '±0';
@@ -318,7 +335,10 @@ function renderCompare() {
   box.innerHTML = `<table><caption class="sr-only">This run against the pinned one, full agent runs</caption>
     <thead><tr><th scope="col">full run</th><th scope="col">this run</th><th scope="col">pinned</th><th scope="col">change</th></tr></thead>
     <tbody>${rows
-      .map(([name, x, y, f, sc]) => `<tr><th scope="row">${name}</th><td>${f(x)}</td><td>${f(y)}</td><td>${sign(x - y, sc)}</td></tr>`)
+      .map(
+        ([name, x, y, f, sc]) =>
+          `<tr><th scope="row">${name}</th><td>${f(x)}</td><td>${f(y)}</td><td>${sign(x - y, sc)}</td></tr>`,
+      )
       .join('')}</tbody></table>
     <p class="muted small" style="margin-top:8px">${
       diff.length || seed !== pinned.seed
@@ -343,7 +363,9 @@ function renderExplainer() {
     <p>${
       Math.abs(rEff - r0) > 0.01
         ? `Your response brings R0 down to <strong>${rEff.toFixed(2)}</strong>, so ${
-            rEff <= 1 ? 'the outbreak cannot take off at all.' : `the model expects ${pct(zEff)} to be infected.`
+            rEff <= 1
+              ? 'the outbreak cannot take off at all.'
+              : `the model expects ${pct(zEff)} to be infected.`
           }`
         : 'Add some response to see how far it moves R0 down this curve.'
     }${params.vaccination > 0 ? ` Vaccinating ${pct(params.vaccination)} ${params.vaccination >= h ? 'clears' : 'falls short of'} the ${pct(h)} threshold.` : ''}</p>`;
@@ -363,13 +385,21 @@ function renderTable() {
       ).join('')}</tr>`,
     );
   }
-  $('table').innerHTML = `<table><thead><tr><th scope="col">day</th>${COMPARTMENTS.map((c) => `<th scope="col">agents ${c}</th>`).join(
+  $('table').innerHTML = `<table><thead><tr><th scope="col">day</th>${COMPARTMENTS.map(
+    (c) => `<th scope="col">agents ${c}</th>`,
+  ).join(
     '',
   )}${COMPARTMENTS.map((c) => `<th scope="col">ode ${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
 function renderAll() {
-  drawWorld($<HTMLCanvasElement>('world'), sim, palette(), performance.now(), reducedMotion() || !playing);
+  drawWorld(
+    $<HTMLCanvasElement>('world'),
+    sim,
+    palette(),
+    performance.now(),
+    reducedMotion() || !playing,
+  );
   drawCharts();
   renderStats();
   renderCompare();

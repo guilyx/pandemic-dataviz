@@ -4,12 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pandemic explorer</title>
-    <meta name="description" content="An agent simulation of an outbreak next to the SEIRD model it approximates. Change R0, distancing, masks, isolation and vaccination and watch both respond." />
+    <meta
+      name="description"
+      content="An agent simulation of an outbreak next to the SEIRD model it approximates. Change R0, distancing, masks, isolation and vaccination and watch both respond."
+    />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"%3E %3Crect width="32" height="32" rx="6" fill="%2312141b"/%3E %3Cg fill="%238b95f0"%3E %3Ccircle cx="16" cy="8.5" r="2.1"/%3E %3Ccircle cx="8.5" cy="21" r="2.1"/%3E %3Ccircle cx="23.5" cy="21" r="2.1"/%3E %3C/g%3E %3Cg stroke="%238b95f0" stroke-width="1.1" opacity="0.45" fill="none"%3E %3Cpath d="M16 8.5 L8.5 21 L23.5 21"/%3E %3C/g%3E %3C/svg%3E" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E %3Crect width='32' height='32' rx='6' fill='%2312141b'/%3E %3Cg fill='%238b95f0'%3E %3Ccircle cx='16' cy='8.5' r='2.1'/%3E %3Ccircle cx='8.5' cy='21' r='2.1'/%3E %3Ccircle cx='23.5' cy='21' r='2.1'/%3E %3C/g%3E %3Cg stroke='%238b95f0' stroke-width='1.1' opacity='0.45' fill='none'%3E %3Cpath d='M16 8.5 L8.5 21 L23.5 21'/%3E %3C/g%3E %3C/svg%3E"
+      type="image/svg+xml"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
     <script>
       try {
         const t = localStorage.getItem('pd-theme');
@@ -20,15 +30,37 @@
   <body>
     <a class="skip" href="#controls">Skip to controls</a>
     <header class="top">
-      <a class="brand" href="https://github.com/guilyx/pandemic-dataviz" aria-label="pandemic-dataviz on GitHub">
+      <a
+        class="brand"
+        href="https://github.com/guilyx/pandemic-dataviz"
+        aria-label="pandemic-dataviz on GitHub"
+      >
         <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-          <g fill="currentColor"><circle cx="16" cy="8.5" r="2.1" /><circle cx="8.5" cy="21" r="2.1" /><circle cx="23.5" cy="21" r="2.1" /></g>
-          <path d="M16 8.5 L8.5 21 L23.5 21" stroke="currentColor" stroke-width="1.1" opacity="0.45" fill="none" />
+          <g fill="currentColor">
+            <circle cx="16" cy="8.5" r="2.1" />
+            <circle cx="8.5" cy="21" r="2.1" />
+            <circle cx="23.5" cy="21" r="2.1" />
+          </g>
+          <path
+            d="M16 8.5 L8.5 21 L23.5 21"
+            stroke="currentColor"
+            stroke-width="1.1"
+            opacity="0.45"
+            fill="none"
+          />
         </svg>
         <span class="mono">guilyx / pandemic-dataviz</span>
       </a>
       <button class="icon-btn" id="theme" type="button" aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+        </svg>
       </button>
     </header>
 
@@ -37,59 +69,87 @@
         <p class="key mono">epidemic explorer</p>
         <h1>One outbreak, two ways to model it.</h1>
         <p class="lede">
-          On the left, a few hundred people drift around and pass an infection on when they get close.
-          Below it, the SEIRD equations run on the same numbers. Change the disease or the response and watch both.
+          On the left, a few hundred people drift around and pass an infection on when they get
+          close. Below it, the SEIRD equations run on the same numbers. Change the disease or the
+          response and watch both.
         </p>
       </section>
 
       <section class="stage" aria-label="Simulation">
         <div class="left">
-        <div class="world-card card">
-          <div class="world-head">
-            <div class="legend" id="world-legend" aria-label="Legend"></div>
-            <p class="mono day" aria-live="off"><span class="muted">day</span> <span id="day">0</span></p>
-          </div>
-          <div class="world-wrap"><canvas id="world" role="img" aria-label="Agent simulation"></canvas></div>
-          <div class="transport" role="group" aria-label="Playback">
-            <button class="btn primary" id="play" type="button" aria-pressed="false">Play</button>
-            <button class="btn" id="step" type="button">+1 day</button>
-            <button class="btn" id="restart" type="button">Restart</button>
-            <label class="speed"><span class="mono muted">speed</span>
-              <input id="speed" type="range" min="1" max="20" step="1" value="6" aria-describedby="speed-out" />
-              <output id="speed-out" class="mono">6 d/s</output>
-            </label>
-          </div>
-          <p class="fizzle" id="fizzle" role="status" hidden></p>
-          <dl class="stats" id="stats"></dl>
-        </div>
-      <section class="charts card" aria-label="Compartments over time">
-          <div class="charts-head">
-            <div>
-              <h2>Who is where, day by day</h2>
-              <p class="muted small">Share of the population in each state. Hover or tap for values.</p>
+          <div class="world-card card">
+            <div class="world-head">
+              <div class="legend" id="world-legend" aria-label="Legend"></div>
+              <p class="mono day" aria-live="off">
+                <span class="muted">day</span> <span id="day">0</span>
+              </p>
             </div>
-            <div class="pin">
-              <button class="btn" id="pin" type="button">Pin this run</button>
-              <button class="btn ghost" id="unpin" type="button" hidden>Clear pin</button>
+            <div class="world-wrap">
+              <canvas id="world" role="img" aria-label="Agent simulation"></canvas>
             </div>
+            <div class="transport" role="group" aria-label="Playback">
+              <button class="btn primary" id="play" type="button" aria-pressed="false">Play</button>
+              <button class="btn" id="step" type="button">+1 day</button>
+              <button class="btn" id="restart" type="button">Restart</button>
+              <label class="speed"
+                ><span class="mono muted">speed</span>
+                <input
+                  id="speed"
+                  type="range"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="6"
+                  aria-describedby="speed-out"
+                />
+                <output id="speed-out" class="mono">6 d/s</output>
+              </label>
+            </div>
+            <p class="fizzle" id="fizzle" role="status" hidden></p>
+            <dl class="stats" id="stats"></dl>
           </div>
-          <div class="legend" id="chart-legend"></div>
-          <div class="chart-grid">
-            <figure>
-              <figcaption><span class="mono key">agents</span> Simulation</figcaption>
-              <div class="chart-wrap"><canvas id="chart-sim" role="img" aria-label="Stacked area chart of the agent simulation"></canvas></div>
-            </figure>
-            <figure>
-              <figcaption><span class="mono key">ode</span> SEIRD model</figcaption>
-              <div class="chart-wrap"><canvas id="chart-ode" role="img" aria-label="Stacked area chart of the SEIRD model"></canvas></div>
-            </figure>
-          </div>
-          <div class="compare" id="compare" hidden></div>
-          <details class="table-view">
-            <summary>Show as a table</summary>
-            <div class="table-scroll" id="table"></div>
-          </details>
-        </section>
+          <section class="charts card" aria-label="Compartments over time">
+            <div class="charts-head">
+              <div>
+                <h2>Who is where, day by day</h2>
+                <p class="muted small">
+                  Share of the population in each state. Hover or tap for values.
+                </p>
+              </div>
+              <div class="pin">
+                <button class="btn" id="pin" type="button">Pin this run</button>
+                <button class="btn ghost" id="unpin" type="button" hidden>Clear pin</button>
+              </div>
+            </div>
+            <div class="legend" id="chart-legend"></div>
+            <div class="chart-grid">
+              <figure>
+                <figcaption><span class="mono key">agents</span> Simulation</figcaption>
+                <div class="chart-wrap">
+                  <canvas
+                    id="chart-sim"
+                    role="img"
+                    aria-label="Stacked area chart of the agent simulation"
+                  ></canvas>
+                </div>
+              </figure>
+              <figure>
+                <figcaption><span class="mono key">ode</span> SEIRD model</figcaption>
+                <div class="chart-wrap">
+                  <canvas
+                    id="chart-ode"
+                    role="img"
+                    aria-label="Stacked area chart of the SEIRD model"
+                  ></canvas>
+                </div>
+              </figure>
+            </div>
+            <div class="compare" id="compare" hidden></div>
+            <details class="table-view">
+              <summary>Show as a table</summary>
+              <div class="table-scroll" id="table"></div>
+            </details>
+          </section>
         </div>
 
         <aside class="controls card" id="controls" aria-label="Parameters">
@@ -104,22 +164,44 @@
         </aside>
       </section>
 
-
-
       <section class="explain" aria-label="How it works">
         <article class="card">
           <p class="key mono">r0 and herd immunity</p>
           <h2>Why an outbreak stops before it runs out of people</h2>
           <div id="r0-text"></div>
-          <div class="chart-wrap small-chart"><canvas id="chart-r0" role="img" aria-label="Herd immunity threshold and final size against R0"></canvas></div>
+          <div class="chart-wrap small-chart">
+            <canvas
+              id="chart-r0"
+              role="img"
+              aria-label="Herd immunity threshold and final size against R0"
+            ></canvas>
+          </div>
         </article>
         <article class="card">
           <p class="key mono">the two models</p>
           <h2>What each one assumes</h2>
-          <p><strong>SEIRD</strong> treats everyone as perfectly mixed: <span class="mono">S → E → I → R</span> or <span class="mono">D</span>, with infection at rate <span class="mono">β·S·I/N</span>, <span class="mono">β = R0 / infectious days</span>. It is smooth and has no luck in it.</p>
-          <p><strong>Agents</strong> only infect who they get close to, at a rate set by how fast they move past each other. It's calibrated so one case infects R0 others in a fully mixed crowd. People who stay put never meet each other, masks scale each contact, and isolated cases walk to the ward.</p>
-          <p>They usually disagree a little, and that's the interesting part. Agents infect their neighbours, who are often already infected, so the agent epidemic tends to be smaller. Small outbreaks can also fizzle by chance, and the market packs people together in a way the equations can't see.</p>
-          <p class="muted small">Rebuilt from the 2020 terminal version of this repo, whose four scenarios (free spread, walls, a deadly strain and reinfection) are the first four presets.</p>
+          <p>
+            <strong>SEIRD</strong> treats everyone as perfectly mixed:
+            <span class="mono">S → E → I → R</span> or <span class="mono">D</span>, with infection
+            at rate <span class="mono">β·S·I/N</span>,
+            <span class="mono">β = R0 / infectious days</span>. It is smooth and has no luck in it.
+          </p>
+          <p>
+            <strong>Agents</strong> only infect who they get close to, at a rate set by how fast
+            they move past each other. It's calibrated so one case infects R0 others in a fully
+            mixed crowd. People who stay put never meet each other, masks scale each contact, and
+            isolated cases walk to the ward.
+          </p>
+          <p>
+            They usually disagree a little, and that's the interesting part. Agents infect their
+            neighbours, who are often already infected, so the agent epidemic tends to be smaller.
+            Small outbreaks can also fizzle by chance, and the market packs people together in a way
+            the equations can't see.
+          </p>
+          <p class="muted small">
+            Rebuilt from the 2020 terminal version of this repo, whose four scenarios (free spread,
+            walls, a deadly strain and reinfection) are the first four presets.
+          </p>
         </article>
       </section>
     </main>

@@ -22,7 +22,8 @@ const SHORT: Record<keyof Params, string> = {
 export function toHash(p: Params, seed: string): string {
   const q = new URLSearchParams();
   for (const k of Object.keys(SHORT) as (keyof Params)[]) {
-    if (p[k] !== DEFAULTS[k]) q.set(SHORT[k], String(typeof p[k] === 'boolean' ? Number(p[k]) : p[k]));
+    if (p[k] !== DEFAULTS[k])
+      q.set(SHORT[k], String(typeof p[k] === 'boolean' ? Number(p[k]) : p[k]));
   }
   q.set('seed', seed);
   return '#' + q.toString();
