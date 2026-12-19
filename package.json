@@ -1,0 +1,23 @@
+{
+  "name": "pandemic-dataviz",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "An interactive epidemic explorer: an agent simulation next to the SEIRD model it approximates.",
+  "author": "Erwin Lejeune",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:preview": "vite build --mode preview",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.1.12",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^3.2.4"
+  }
+}
