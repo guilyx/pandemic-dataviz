@@ -16,6 +16,10 @@ An interactive epidemic explorer: an agent simulation of an outbreak running nex
 
 A few hundred people drift around a town and pass an infection on when they get close, while the SEIRD equations run on the same numbers next to them. Change the disease or the response and watch both models react, and where they disagree.
 
+## Learn from this project
+
+Agent-based simulation versus the SEIRD equations: RK4, spatial hashing, calibration, herd immunity and why the two models disagree. [docs/LEARNING.md](docs/LEARNING.md) has flashcards, the matching LeetCode-style problems and exercises.
+
 ## Features
 
 - **Scenarios.** Free spread, walls (distancing), a deadly strain, reinfection, a market day, isolation, masks and vaccination. The first four are the scenarios from the 2020 terminal version of this repo.
